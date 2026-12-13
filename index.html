@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#123f32" />
+  <title>ReGenesis | Smart Agriculture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="ReGenesis home">
+        <div class="brand-mark">🌎</div>
+        <div><strong>ReGenesis</strong><small>SMART AGRICULTURE</small></div>
+      </a>
+      <nav class="main-nav" id="mainNav">
+        <a href="#top">หน้าหลัก</a><a class="active" href="#plants">เลือกพืช</a><a href="#recipe">ผลผลิต</a><a href="#greenhouse">โรงเรือน</a><a href="#analysis">วิเคราะห์ดิน</a>
+      </nav>
+      <div class="connection" id="connection"><i></i><span>กำลังเชื่อมต่อ...</span></div>
+      <button class="menu-toggle" id="menuToggle" aria-label="เปิดเมนู">☰</button>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy"><span class="eyebrow">BIOGENESIS X3</span><h1>ระบบปลูกพืชอัจฉริยะ</h1><p>เลือกพืชเพื่อดูสูตรผสมดิน และสั่งงานเครื่องผสมดินอัตโนมัติ</p><div class="hero-tags"><span>✦ Smart Soil</span><span>✦ IoT Control</span><span>✦ Firebase</span></div></div>
+        <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="greenhouse-art"><div class="roof"></div><div class="house"><span>🌱</span><span>🪴</span><span>🌿</span></div></div><div class="soil-pile"></div><div class="sensor">📶</div></div>
+      </section>
+
+      <section class="stats" id="greenhouse">
+        <div class="stats-title"><b>สภาพโรงเรือน</b><small>ข้อมูลจำลอง / รอเชื่อมต่อเซนเซอร์</small></div>
+        <div class="stat"><span>อุณหภูมิ</span><b>24.8 <small>°C</small></b></div>
+        <div class="stat"><span>ความชื้น</span><b>68<small>%</small></b></div>
+        <div class="stat"><span>ความเข้มแสง</span><b>12,500 <small>lux</small></b></div>
+      </section>
+
+      <section class="section-head" id="plants"><div><span class="section-kicker">PLANT LIBRARY</span><h2>เลือกพืชที่จะปลูก</h2><p>เลือกพืชเพื่อดูสูตรดินและสั่งเครื่องผสมดิน</p></div><button class="outline-btn" id="refreshBtn">↻ รีเฟรชสถานะ</button></section>
+      <section class="plant-grid" id="plantGrid" aria-label="รายการพืช"></section>
+
+      <section class="control-layout" id="recipe">
+        <article class="panel recipe-panel">
+          <div class="panel-heading"><div><span class="section-kicker">SOIL RECIPE</span><h2>สูตรผสมดิน</h2></div><span class="pill neutral" id="recipeLabel">ยังไม่ได้เลือกพืช</span></div>
+          <div id="emptyRecipe" class="empty-state"><div>🌱</div><b>เลือกพืชที่ต้องการปลูกก่อน</b><span>ระบบจะแสดงสูตรส่วนผสมที่แนะนำที่นี่</span></div>
+          <div id="recipeContent" class="hidden">
+            <div class="selected-plant"><div id="selectedEmoji" class="selected-emoji">🍓</div><div><small>พืชที่เลือก</small><h3 id="selectedName">สตรอว์เบอร์รี</h3><span id="selectedDesc">ดินโปร่ง ระบายน้ำดี</span></div></div>
+            <div class="ingredient-list" id="ingredientList"></div>
+            <p class="recipe-note">หมายเหตุ: สูตรนี้เป็นตัวอย่างสำหรับต้นแบบ ควรตรวจวิเคราะห์ดินและปรับค่า pH/ธาตุอาหารตามพันธุ์พืชและวัสดุจริงก่อนใช้งาน</p>
+          </div>
+        </article>
+
+        <article class="panel machine-panel">
+          <div class="panel-heading"><div><span class="section-kicker">MIXING MACHINE</span><h2>ควบคุมเครื่องผสมดิน</h2></div><span class="pill" id="machineState">รอคำสั่ง</span></div>
+          <div class="machine-visual"><div class="machine-icon">⚙️</div><div class="machine-lines"><b>ReGenesis Soil Mixer</b><span id="deviceText">กำลังตรวจสอบการเชื่อมต่อ ESP32</span><div class="progress-track"><div id="progressBar"></div></div><small id="progressText">พร้อมเริ่มทำงานเมื่อเลือกพืช</small></div></div>
+          <div class="machine-details"><div><span>พืชที่เลือก</span><b id="machineCrop">—</b></div><div><span>อุปกรณ์ควบคุม</span><b>Servo Motor</b></div><div><span>สถานะคำสั่ง</span><b id="commandStatus">ยังไม่มีคำสั่ง</b></div></div>
+          <button class="start-btn" id="startBtn" disabled><span>⚡</span> เริ่มผสมดิน</button>
+          <p class="safety-note">โปรดตรวจสอบว่าถังผสมและช่องจ่ายดินพร้อมใช้งานก่อนกดเริ่ม</p>
+        </article>
+      </section>
+
+      <section class="panel history-panel" id="analysis"><div class="panel-heading"><div><span class="section-kicker">ACTIVITY LOG</span><h2>ประวัติการสั่งงาน</h2></div><span class="pill neutral">ล่าสุด</span></div><div id="historyList" class="history-list"><div class="history-empty">ยังไม่มีประวัติการสั่งงาน</div></div></section>
+      <footer><div class="brand mini"><div class="brand-mark">🌎</div><div><strong>ReGenesis</strong><small>SMART AGRICULTURE</small></div></div><span>Smart soil • Smart growing • Sustainable future</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
